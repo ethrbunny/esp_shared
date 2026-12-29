@@ -12,6 +12,12 @@ class SHT3x:
         if address not in i2c.scan():
             raise OSError("SHT3x not found at 0x{:02X}".format(address))
 
+    def start(self):
+        pass
+
+    def stop(self):
+        pass
+
     def read(self):
         # High-repeatability measurement, clock stretching disabled
         self.i2c.writeto(self.address, b'\x24\x00')

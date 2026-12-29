@@ -1,5 +1,5 @@
 
-from ssd1306 import SSD1306_I2C
+from displays.ssd1306 import SSD1306_I2C
 
 _display = None
 
