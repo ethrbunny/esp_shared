@@ -246,10 +246,19 @@ class Adafruit_BME680:
     def gas(self):
         """The gas resistance in ohms"""
         self._perform_reading()
+
+        print("BME680 gas diagnostics:")
+        print("  ADC:", self._adc_gas)
+        print("  Range:", self._gas_range)
+        print("  Switch error:", self._sw_err)
+
         var1 = ((1340 + (5 * self._sw_err)) * (_LOOKUP_TABLE_1[self._gas_range])) / 65536
         var2 = ((self._adc_gas * 32768) - 16777216) + var1
         var3 = (_LOOKUP_TABLE_2[self._gas_range] * var1) / 512
         calc_gas_res = (var3 + (var2 / 2)) / var2
+
+        print("  Calculated resistance:", int(calc_gas_res), "ohms")
+
         return int(calc_gas_res)
 
     def _perform_reading(self):
